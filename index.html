@@ -3,31 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Nivedita Jain – Java Backend Engineer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <title>Nivedita Jain – Senior Backend Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --black: #0A0A0A;
-      --off-white: #F0EFEB;
-      --mid-gray: #A8A8A8;
-      --light-gray: #E8E7E3;
-      --accent: #4D8FFF;
-      --accent-soft: #EBF1FF;
-      --green: #00C48C;
-      --card-bg: #141414;
+      --bg: #FAFAF8;
+      --text: #1A1A1A;
+      --sub: #555555;
+      --muted: #888888;
+      --accent: #2563EB;
+      --accent-bg: #EFF6FF;
+      --border: #E5E5E0;
+      --card: #FFFFFF;
+      --tag-bg: #F0F0EC;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--black);
-      color: var(--off-white);
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Inter', sans-serif;
-      font-weight: 400;
+      font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* NAV */
@@ -35,433 +36,390 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.25rem 4rem;
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0.875rem 5%;
     }
 
     .nav-logo {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
     }
+
+    .nav-logo span { color: var(--accent); }
 
     .nav-links {
       display: flex;
-      gap: 2.5rem;
+      gap: 2rem;
       list-style: none;
     }
 
     .nav-links a {
-      color: #B0AFAB;
+      color: var(--sub);
       text-decoration: none;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      transition: color 0.2s;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.15s;
     }
 
-    .nav-links a:hover { color: var(--off-white); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* LAYOUT */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
 
     /* HERO */
     .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem 4rem 4rem;
-      position: relative;
-      overflow: hidden;
+      padding: 6rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px; right: -200px;
-      width: 600px; height: 600px;
-      background: radial-gradient(circle, rgba(26,107,255,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-bg);
       color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
     }
 
-    .hero-eyebrow span {
-      display: inline-block;
-      width: 40px;
-      height: 1px;
+    .hero-tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
       background: var(--accent);
-      vertical-align: middle;
-      margin-right: 0.75rem;
     }
 
     .hero h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(3rem, 8vw, 7rem);
-      font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      margin-bottom: 2rem;
-    }
-
-    .hero h1 em {
-      font-style: normal;
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(255,255,255,0.3);
-    }
-
-    .hero-desc {
-      max-width: 520px;
-      font-size: 1.05rem;
-      color: #C0BFB9;
-      line-height: 1.8;
-      margin-bottom: 3rem;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 3rem;
-      margin-bottom: 3rem;
-    }
-
-    .stat-item {}
-    .stat-number {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
       font-weight: 700;
-      color: var(--off-white);
-      line-height: 1;
-    }
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--mid-gray);
-      letter-spacing: 0.05em;
-      margin-top: 0.25rem;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 1rem;
     }
 
-    .hero-cta {
+    .hero p {
+      font-size: 0.975rem;
+      color: var(--sub);
+      max-width: 620px;
+      margin-bottom: 1.75rem;
+      line-height: 1.75;
+    }
+
+    /* STATS ROW */
+    .stats {
       display: flex;
-      gap: 1rem;
+      gap: 0;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card);
+    }
+
+    .stat {
+      flex: 1;
+      padding: 1rem 1.25rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: white;
-      padding: 0.85rem 2rem;
-      border-radius: 4px;
-      text-decoration: none;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 7px;
       font-size: 0.85rem;
       font-weight: 500;
-      letter-spacing: 0.05em;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-
-    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    .btn-secondary {
-      border: 1px solid rgba(255,255,255,0.15);
-      color: var(--off-white);
-      padding: 0.85rem 2rem;
-      border-radius: 4px;
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 400;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: all 0.15s;
     }
 
-    .btn-secondary:hover { border-color: rgba(255,255,255,0.4); transform: translateY(-1px); }
+    .btn-blue { background: var(--accent); color: white; }
+    .btn-blue:hover { background: #1D4ED8; }
 
-    /* TICKER */
-    .ticker {
-      border-top: 1px solid rgba(255,255,255,0.06);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      overflow: hidden;
-      padding: 1rem 0;
-      background: rgba(255,255,255,0.02);
+    .btn-outline {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .ticker-inner {
-      display: flex;
-      gap: 3rem;
-      animation: ticker 20s linear infinite;
-      white-space: nowrap;
-    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
-    .ticker-item {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--mid-gray);
+    /* SECTION HEADINGS */
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    .ticker-item strong { color: var(--accent); }
-
-    @keyframes ticker {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 6rem 4rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .section-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: rgba(255,255,255,0.08);
+      margin-bottom: 1.25rem;
     }
 
     /* EXPERIENCE */
     .exp-item {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 2rem;
-      padding: 2.5rem 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .exp-item:last-child { border-bottom: none; }
 
-    .exp-left {}
-    .exp-company {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.1rem;
-      font-weight: 700;
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       margin-bottom: 0.25rem;
-    }
-    .exp-period {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--mid-gray);
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
-    .exp-right {}
-    .exp-role {
+    .exp-company {
       font-size: 1rem;
-      font-weight: 500;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .exp-role {
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--accent);
-      margin-bottom: 1rem;
+      margin-bottom: 0.75rem;
     }
 
     .exp-points {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
     }
 
     .exp-points li {
-      font-size: 0.9rem;
-      color: #C8C7C3;
-      padding-left: 1.2rem;
+      font-size: 0.875rem;
+      color: var(--sub);
+      padding-left: 1.1rem;
       position: relative;
       line-height: 1.6;
     }
 
     .exp-points li::before {
-      content: '→';
+      content: '–';
       position: absolute;
       left: 0;
       color: var(--accent);
-      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    .exp-tag {
-      display: inline-block;
-      background: rgba(26,107,255,0.1);
-      color: var(--accent);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+    .exp-points li strong { color: var(--text); font-weight: 600; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--sub);
+      font-size: 0.72rem;
+      font-weight: 500;
       padding: 0.2rem 0.6rem;
-      border-radius: 3px;
-      margin: 0.75rem 0.25rem 0 0;
+      border-radius: 4px;
     }
 
     /* PROJECTS */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+    .project-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 2rem;
     }
 
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px;
-      padding: 2rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-
-    .project-card:hover {
-      border-color: rgba(26,107,255,0.3);
-      transform: translateY(-3px);
-    }
-
-    .project-icon {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
-    }
+    .project-item:last-child { border-bottom: none; }
 
     .project-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
     }
 
     .project-desc {
       font-size: 0.85rem;
-      color: #C0BFB9;
-      line-height: 1.7;
-      margin-bottom: 1.25rem;
+      color: var(--sub);
+      line-height: 1.6;
     }
 
     .project-link {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.8rem;
       color: var(--accent);
       text-decoration: none;
-      letter-spacing: 0.05em;
-      transition: opacity 0.2s;
+      font-weight: 500;
+      white-space: nowrap;
+      padding-top: 0.15rem;
     }
 
-    .project-link:hover { opacity: 0.7; }
+    .project-link:hover { text-decoration: underline; }
 
     /* SKILLS */
-    .skills-grid {
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .skill-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 140px 1fr;
+      gap: 0.75rem;
+      align-items: start;
     }
 
-    .skill-group {
-      background: var(--card-bg);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .skill-group-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--accent);
-      letter-spacing: 0.1em;
+    .skill-cat {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+      padding-top: 0.2rem;
     }
 
-    .skill-tags {
+    .skill-items {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.35rem;
     }
 
-    .skill-tag {
-      background: rgba(255,255,255,0.05);
-      color: var(--off-white);
+    /* CERTIFICATIONS */
+    .cert-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-item:last-child { border-bottom: none; }
+
+    .cert-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cert-meta {
       font-size: 0.78rem;
-      padding: 0.3rem 0.7rem;
-      border-radius: 3px;
-      font-weight: 400;
+      color: var(--muted);
     }
 
     /* CONTACT */
-    .contact-wrapper {
-      background: var(--card-bg);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 4rem;
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2.5rem;
       text-align: center;
     }
 
-    .contact-heading {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      font-weight: 800;
-      line-height: 1.1;
-      margin-bottom: 1rem;
+    .contact-box h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
     }
 
-    .contact-sub {
-      color: #C0BFB9;
-      font-size: 1rem;
-      margin-bottom: 2.5rem;
+    .contact-box p {
+      color: var(--sub);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
     }
 
     .contact-links {
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
 
     /* FOOTER */
     footer {
       text-align: center;
-      padding: 2rem 4rem;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--mid-gray);
+      padding: 1.5rem 5%;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
     }
 
-    /* HIGHLIGHT */
-    .highlight {
-      color: var(--green);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      background: rgba(0,196,140,0.08);
-      padding: 0.2rem 0.5rem;
-      border-radius: 3px;
-    }
-
-    @media (max-width: 768px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      .hero { padding: 7rem 1.5rem 3rem; }
-      .hero-stats { gap: 1.5rem; }
-      section { padding: 4rem 1.5rem; }
-      .exp-item { grid-template-columns: 1fr; gap: 0.75rem; }
-      .contact-wrapper { padding: 2.5rem 1.5rem; }
-      footer { padding: 1.5rem; }
+    @media (max-width: 640px) {
+      nav { padding: 0.75rem 5%; }
+      .nav-links { gap: 1rem; }
+      .stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .skill-row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .project-item { flex-direction: column; gap: 0.5rem; }
+      .contact-box { padding: 2rem 1.25rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">NJ.dev</div>
+  <div class="nav-logo">Nivedita <span>Jain</span></div>
   <ul class="nav-links">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -470,256 +428,302 @@
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero" style="max-width:100%; padding-top:8rem;">
-  <p class="hero-eyebrow"><span></span>Available for new opportunities</p>
-  <h1>Nivedita<br/><em>Jain</em></h1>
-  <p class="hero-desc">
-    Java Backend Engineer with 4.5 years building high-scale distributed systems in fintech.
-    I own systems end-to-end — from design to deployment to monitoring.
-  </p>
-  <div class="hero-stats">
-    <div class="stat-item">
-      <div class="stat-number">10M+</div>
-      <div class="stat-label">Transactions / day</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">99.99%</div>
-      <div class="stat-label">System availability</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">~200ms</div>
-      <div class="stat-label">API latency (from 2s)</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">4.5 yrs</div>
-      <div class="stat-label">Production experience</div>
-    </div>
-  </div>
-  <div class="hero-cta">
-    <a href="mailto:niveditajain199@gmail.com" class="btn-primary">Get in touch</a>
-    <a href="https://github.com/niveditajain711-web" target="_blank" class="btn-secondary">GitHub →</a>
-    <a href="https://linkedin.com/in/nivedita-jain-660a66202" target="_blank" class="btn-secondary">LinkedIn →</a>
-  </div>
-</section>
+<div class="container">
 
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ticker-item"><strong>Java 17</strong></span>
-    <span class="ticker-item"><strong>Spring Boot</strong></span>
-    <span class="ticker-item"><strong>Microservices</strong></span>
-    <span class="ticker-item"><strong>Apache Kafka</strong></span>
-    <span class="ticker-item"><strong>AWS</strong></span>
-    <span class="ticker-item"><strong>Kubernetes</strong></span>
-    <span class="ticker-item"><strong>Terraform</strong></span>
-    <span class="ticker-item"><strong>Docker</strong></span>
-    <span class="ticker-item"><strong>Distributed Systems</strong></span>
-    <span class="ticker-item"><strong>Fintech</strong></span>
-    <span class="ticker-item"><strong>Java 17</strong></span>
-    <span class="ticker-item"><strong>Spring Boot</strong></span>
-    <span class="ticker-item"><strong>Microservices</strong></span>
-    <span class="ticker-item"><strong>Apache Kafka</strong></span>
-    <span class="ticker-item"><strong>AWS</strong></span>
-    <span class="ticker-item"><strong>Kubernetes</strong></span>
-    <span class="ticker-item"><strong>Terraform</strong></span>
-    <span class="ticker-item"><strong>Docker</strong></span>
-    <span class="ticker-item"><strong>Distributed Systems</strong></span>
-    <span class="ticker-item"><strong>Fintech</strong></span>
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Open to new opportunities · 30-day notice</div>
+    <h1>Senior Backend Engineer<br/>building systems at scale.</h1>
+    <p>
+      4+ years designing and owning distributed backend systems in fintech.
+      Architected microservices handling 10M+ transactions/day at Western Union.
+      I care about performance, reliability, and clean architecture — not just shipping features.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">10M+</div>
+        <div class="stat-label">Transactions / day</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">99.99%</div>
+        <div class="stat-label">System uptime</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">90%</div>
+        <div class="stat-label">API latency reduced</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6+ teams</div>
+        <div class="stat-label">Adopted Kafka library</div>
+      </div>
+    </div>
+
+    <div class="hero-links">
+      <a href="mailto:niveditajain199@gmail.com" class="btn btn-blue">Get in touch</a>
+      <a href="https://linkedin.com/in/nivedita-jain-660a66202" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      <a href="https://github.com/niveditajain711-web" target="_blank" class="btn btn-outline">GitHub ↗</a>
+      <a href="https://niveditajain711-web.github.io" target="_blank" class="btn btn-outline">Portfolio ↗</a>
+    </div>
   </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-title">Experience</p>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Tensteps Technologies</div>
+          <div class="exp-role">Software Engineer · Remote</div>
+        </div>
+        <div class="exp-period">Dec 2025 – Present</div>
+      </div>
+      <ul class="exp-points">
+        <li>Sole engineer owning end-to-end design, development, and delivery of <strong>3 production microservices</strong> (Java/Spring Boot & Python/FastAPI, PostgreSQL) for a banking risk automation platform.</li>
+        <li>Led Java/Spring Boot migration of existing Python services — improving throughput, fault tolerance, and maintainability.</li>
+        <li>Authored <strong>Terraform IaC</strong> to provision complete AWS infrastructure (ECS Fargate, Aurora RDS, S3, API Gateway, ECR, Route 53) — reducing environment setup from <strong>days → 15 minutes</strong>.</li>
+        <li>Engineered <strong>AWS Lambda Authorizer</strong> with mTLS validation, securing all service-to-service communication.</li>
+        <li>Replaced weeks of manual compliance work with a real-time risk dashboard — cutting <strong>audit prep from weeks to 3–4 hours</strong>.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">ECS Fargate</span>
+        <span class="tag">PostgreSQL</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Western Union</div>
+          <div class="exp-role">Software Engineer · Pune, India</div>
+        </div>
+        <div class="exp-period">Jul 2022 – Dec 2025</div>
+      </div>
+      <ul class="exp-points">
+        <li>Architected and owned <strong>2 core microservices</strong> for Track a Transfer — handling <strong>10M+ requests/day</strong> across 200+ countries at 99.99% availability.</li>
+        <li>Reduced API response time from <strong>2s → sub-500ms (90% improvement)</strong> via DB query optimisation, indexing, and eliminating N+1 patterns.</li>
+        <li>Designed and published <strong>org-wide Kafka messaging library</strong> as a Spring Boot dependency — adopted by <strong>6+ teams</strong> enterprise-wide.</li>
+        <li>Designed <strong>active-active AWS Aurora DSQL</strong> across multiple regions with zero-downtime failover for mission-critical financial workloads.</li>
+        <li>Built internal <strong>Confluence search chatbot</strong> using AWS Bedrock, Java & PostgreSQL — reduced developer lookup time by ~50%.</li>
+        <li>Secured REST APIs with <strong>OAuth 2.0, JWT, RBAC</strong> scope validation, and API key management.</li>
+        <li>🏆 <strong>WOW Award</strong> — Customer Champion for outstanding contributions to Track a Transfer & core API development.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Java</span>
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Apache Camel</span>
+        <span class="tag">Couchbase</span>
+        <span class="tag">AWS Aurora</span>
+        <span class="tag">OAuth2/JWT</span>
+        <span class="tag">AWS Bedrock</span>
+        <span class="tag">CloudWatch</span>
+        <span class="tag">ELK</span>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <div>
+          <div class="exp-company">Western Union</div>
+          <div class="exp-role">Trainee Solution Engineering Intern · Pune, India</div>
+        </div>
+        <div class="exp-period">Feb 2022 – Jul 2022</div>
+      </div>
+      <ul class="exp-points">
+        <li>Developed a reusable messaging library using <strong>Spring Boot and Redis Pub/Sub</strong> for standardised inter-service communication.</li>
+        <li>Established <strong>CI/CD pipelines</strong> using GitLab CI and CloudBees CI, automating artifact publishing to JFrog Artifactory.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Spring Boot</span>
+        <span class="tag">Redis</span>
+        <span class="tag">GitLab CI</span>
+        <span class="tag">JFrog</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-title">Projects</p>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">💳 Payments System</div>
+        <div class="project-desc">UPI-style payment journey — simulates money flow through TPAP, PSP, NPCI switch, and banks. Built with Java & Spring Boot.</div>
+      </div>
+      <a href="https://github.com/niveditajain711-web/Payments-system" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">🍕 Food Delivery System</div>
+        <div class="project-desc">Full-stack app with Java, Spring Boot & gRPC — order placement, inventory reservation, live delivery tracking via REST API gateway.</div>
+      </div>
+      <a href="https://github.com/niveditajain711-web/food-delivery-system" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">🔐 VaultAuth</div>
+        <div class="project-desc">TOTP two-factor authentication using Spring Boot & JWT. Implements RFC 6238 with QR code enrollment and HMAC-SHA1 code generation.</div>
+      </div>
+      <a href="https://github.com/niveditajain711-web/VaultAuth" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">🔑 Spring Security OAuth2</div>
+        <div class="project-desc">OAuth2 login with Google/GitHub, PostgreSQL-backed users, and role-based access control to a protected admin area.</div>
+      </div>
+      <a href="https://github.com/niveditajain711-web/Spring-security-oauth2" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+
+    <div class="project-item">
+      <div>
+        <div class="project-name">🏡 Workation Management System</div>
+        <div class="project-desc">Platform for discovering workation-friendly homestays and connecting remote workers through chat and social features.</div>
+      </div>
+      <a href="https://github.com/niveditajain711-web/Workation-management-system" target="_blank" class="project-link">GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-title">Skills</p>
+    <div class="skills-list">
+      <div class="skill-row">
+        <div class="skill-cat">Languages</div>
+        <div class="skill-items">
+          <span class="tag">Java 8/11/17</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Frameworks</div>
+        <div class="skill-items">
+          <span class="tag">Spring Boot</span>
+          <span class="tag">Spring Security</span>
+          <span class="tag">Spring JPA</span>
+          <span class="tag">Hibernate</span>
+          <span class="tag">Apache Camel</span>
+          <span class="tag">FastAPI</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Messaging</div>
+        <div class="skill-items">
+          <span class="tag">Apache Kafka</span>
+          <span class="tag">RabbitMQ</span>
+          <span class="tag">Redis Pub/Sub</span>
+          <span class="tag">JMS</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Cloud & Infra</div>
+        <div class="skill-items">
+          <span class="tag">AWS</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">ECS Fargate</span>
+          <span class="tag">Lambda</span>
+          <span class="tag">GitLab CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Databases</div>
+        <div class="skill-items">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Couchbase</span>
+          <span class="tag">AWS Aurora DSQL</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Security</div>
+        <div class="skill-items">
+          <span class="tag">OAuth 2.0</span>
+          <span class="tag">JWT</span>
+          <span class="tag">RBAC</span>
+          <span class="tag">mTLS</span>
+          <span class="tag">IAM</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Observability</div>
+        <div class="skill-items">
+          <span class="tag">CloudWatch</span>
+          <span class="tag">ELK Stack</span>
+          <span class="tag">Dynatrace</span>
+          <span class="tag">JUnit 5</span>
+          <span class="tag">Mockito</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">AI Tools</div>
+        <div class="skill-items">
+          <span class="tag">GitHub Copilot</span>
+          <span class="tag">AWS Bedrock</span>
+          <span class="tag">Cursor</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTS -->
+  <section id="education">
+    <p class="section-title">Education & Certifications</p>
+
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Master of Computer Applications (MCA)</div>
+        <div class="cert-meta">Harcourt Butler Technical University, Kanpur</div>
+      </div>
+      <div class="cert-meta">2020 – 2022</div>
+    </div>
+
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Bachelor of Computer Science (B.Sc.)</div>
+        <div class="cert-meta">University of Lucknow</div>
+      </div>
+      <div class="cert-meta">2017 – 2020</div>
+    </div>
+
+    <div class="cert-item">
+      <div>
+        <div class="cert-name">Ultimate Terraform on AWS Bootcamp — Beginner to Advanced</div>
+        <div class="cert-meta">Udemy · DolfinED Academy</div>
+      </div>
+      <div class="cert-meta">Jan 2026</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box">
+      <h2>Let's work together.</h2>
+      <p>Open to Senior Backend / SDE-2 roles in fintech, SaaS, or product companies.<br/>India-based · 30-day notice period.</p>
+      <div class="contact-links">
+        <a href="mailto:niveditajain199@gmail.com" class="btn btn-blue">niveditajain199@gmail.com</a>
+        <a href="https://linkedin.com/in/nivedita-jain-660a66202" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+        <a href="https://github.com/niveditajain711-web" target="_blank" class="btn btn-outline">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
 </div>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <p class="section-label">Experience</p>
-
-  <div class="exp-item">
-    <div class="exp-left">
-      <div class="exp-company">Tensteps Technologies</div>
-      <div class="exp-period">Dec 2025 – Present</div>
-    </div>
-    <div class="exp-right">
-      <div class="exp-role">Software Engineer</div>
-      <ul class="exp-points">
-        <li>Migrated Python microservices to Java/Spring Boot, improving performance and maintainability.</li>
-        <li>Designed and deployed microservices on AWS using ECS, ELB, Route 53, API Gateway, and Lambda.</li>
-        <li>Engineered AWS Lambda Authorizer with mTLS validation for secure service-to-service communication.</li>
-        <li>Provisioned production AWS infrastructure via Terraform (ECS Fargate, VPC, IAM, ECR) using IaC.</li>
-      </ul>
-      <span class="exp-tag">Java</span>
-      <span class="exp-tag">Spring Boot</span>
-      <span class="exp-tag">AWS</span>
-      <span class="exp-tag">Terraform</span>
-      <span class="exp-tag">Python</span>
-    </div>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-left">
-      <div class="exp-company">Western Union</div>
-      <div class="exp-period">Jul 2022 – Dec 2025</div>
-    </div>
-    <div class="exp-right">
-      <div class="exp-role">Software Engineer</div>
-      <ul class="exp-points">
-        <li>Designed and owned 2 core microservices for the Track A Transfer platform — <span class="highlight">10M+ txn/day</span> at 99.99% availability.</li>
-        <li>Reduced API latency from <span class="highlight">2s → ~200ms</span> via DB indexing and N+1 query elimination.</li>
-        <li>Built an org-wide Kafka messaging library adopted as a standard Spring Boot dependency across teams.</li>
-        <li>Designed active-active AWS Aurora DSQL architecture for zero-downtime failover across regions.</li>
-        <li>Secured REST APIs with OAuth 2.0, JWT, RBAC, and API key validation.</li>
-      </ul>
-      <span class="exp-tag">Java</span>
-      <span class="exp-tag">Spring Boot</span>
-      <span class="exp-tag">Kafka</span>
-      <span class="exp-tag">AWS</span>
-      <span class="exp-tag">Couchbase</span>
-      <span class="exp-tag">Apache Camel</span>
-      <span class="exp-tag">OAuth2</span>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <p class="section-label">Projects</p>
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="project-icon">💳</div>
-      <div class="project-name">Payments System</div>
-      <div class="project-desc">UPI-style payment journey simulation — money flow through TPAP, PSP, NPCI switch, and banks. Built with Java & Spring Boot.</div>
-      <a href="https://github.com/niveditajain711-web/Payments-system" target="_blank" class="project-link">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-icon">🍕</div>
-      <div class="project-name">Food Delivery System</div>
-      <div class="project-desc">Full-stack app with Java, Spring Boot & gRPC — order placement, inventory reservation, live delivery tracking via REST API gateway.</div>
-      <a href="https://github.com/niveditajain711-web/food-delivery-system" target="_blank" class="project-link">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-icon">🔐</div>
-      <div class="project-name">VaultAuth</div>
-      <div class="project-desc">TOTP two-factor authentication using Spring Boot, Spring Security & JWT. Implements RFC 6238 with QR code enrollment & HMAC-SHA1.</div>
-      <a href="https://github.com/niveditajain711-web/VaultAuth" target="_blank" class="project-link">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-icon">🔑</div>
-      <div class="project-name">Spring Security OAuth2</div>
-      <div class="project-desc">OAuth2 login with Google/GitHub, PostgreSQL-backed users, and role-based access control to a protected admin area.</div>
-      <a href="https://github.com/niveditajain711-web/Spring-security-oauth2" target="_blank" class="project-link">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-icon">🏡</div>
-      <div class="project-name">Workation Management</div>
-      <div class="project-desc">Platform for discovering homestays suitable for workation, connecting like-minded remote workers via chat and social features.</div>
-      <a href="https://github.com/niveditajain711-web/Workation-management-system" target="_blank" class="project-link">View on GitHub →</a>
-    </div>
-
-    <div class="project-card">
-      <div class="project-icon">🤖</div>
-      <div class="project-name">Social Media Content Creator</div>
-      <div class="project-desc">AI-powered tool to design social posts in the browser — pick templates, upload photos, generate AI captions, and export images.</div>
-      <a href="https://github.com/niveditajain711-web/social-media-content-creator" target="_blank" class="project-link">View on GitHub →</a>
-    </div>
-
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-  <p class="section-label">Skills</p>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <div class="skill-group-title">Languages</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Java 8/11/17</span>
-        <span class="skill-tag">Python</span>
-        <span class="skill-tag">C#/.NET</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Frameworks</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Spring Boot</span>
-        <span class="skill-tag">Spring Security</span>
-        <span class="skill-tag">Spring JPA</span>
-        <span class="skill-tag">Apache Camel</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Messaging</div>
-      <div class="skill-tags">
-        <span class="skill-tag">Apache Kafka</span>
-        <span class="skill-tag">RabbitMQ</span>
-        <span class="skill-tag">Redis</span>
-        <span class="skill-tag">JMS</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Cloud & Infra</div>
-      <div class="skill-tags">
-        <span class="skill-tag">AWS</span>
-        <span class="skill-tag">Terraform</span>
-        <span class="skill-tag">Docker</span>
-        <span class="skill-tag">Kubernetes</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Databases</div>
-      <div class="skill-tags">
-        <span class="skill-tag">MySQL</span>
-        <span class="skill-tag">PostgreSQL</span>
-        <span class="skill-tag">Couchbase</span>
-        <span class="skill-tag">MongoDB</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Observability</div>
-      <div class="skill-tags">
-        <span class="skill-tag">CloudWatch</span>
-        <span class="skill-tag">ELK</span>
-        <span class="skill-tag">Dynatrace</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Security</div>
-      <div class="skill-tags">
-        <span class="skill-tag">OAuth 2.0</span>
-        <span class="skill-tag">JWT</span>
-        <span class="skill-tag">RBAC</span>
-        <span class="skill-tag">mTLS</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">AI Tools</div>
-      <div class="skill-tags">
-        <span class="skill-tag">GitHub Copilot</span>
-        <span class="skill-tag">AWS Bedrock</span>
-        <span class="skill-tag">Claude</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-wrapper">
-    <h2 class="contact-heading">Let's build<br/>something great.</h2>
-    <p class="contact-sub">Open to Senior Backend / SDE-2 roles in fintech, SaaS, or product companies.</p>
-    <div class="contact-links">
-      <a href="mailto:niveditajain199@gmail.com" class="btn-primary">niveditajain199@gmail.com</a>
-      <a href="https://linkedin.com/in/nivedita-jain-660a66202" target="_blank" class="btn-secondary">LinkedIn</a>
-      <a href="https://github.com/niveditajain711-web" target="_blank" class="btn-secondary">GitHub</a>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <p>Nivedita Jain &nbsp;·&nbsp; Java Backend Engineer &nbsp;·&nbsp; 2025</p>
+  Nivedita Jain &nbsp;·&nbsp; Senior Backend Engineer &nbsp;·&nbsp; niveditajain199@gmail.com
 </footer>
 
 </body>
